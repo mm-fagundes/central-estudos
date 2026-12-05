@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central de Estudos · Portal do Aluno</title>
+<meta name="description" content="Plataforma de estudos com conteúdo, simulados e banco de questões por curso e semestre.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e3a8a'/%3E%3Cpath d='M6 12l10-5 10 5-10 5z' fill='%23fff'/%3E%3Cpath d='M10 15v5c0 2 3 4 6 4s6-2 6-4v-5l-6 3z' fill='%2393c5fd'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side">
+    <div class="brand" onclick="showTab('home')" title="Ir para o início">
+      <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2563eb"/><path d="M6 12l10-5 10 5-10 5z" fill="#fff"/><path d="M10 15v5c0 2 3 4 6 4s6-2 6-4v-5l-6 3z" fill="#bfdbfe"/></svg>
+      <div><b>Central de Estudos</b><small>Portal do aluno</small></div>
+    </div>
+    <nav class="nav-list" aria-label="Menu principal">
+      <button class="nav on" id="nav-home" onclick="showTab('home')"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
+      <button class="nav" id="nav-my" onclick="showTab('my')"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7M8 11h7"/></svg>Meus cursos</button>
+      <button class="nav" id="nav-catalog" onclick="showTab('catalog')"><svg viewBox="0 0 24 24"><path d="M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z"/></svg>Catálogo de cursos</button>
+      <div class="hide" id="tabs">
+        <div class="nav-label">Curso atual</div>
+        <div class="side-course" id="side-course"></div>
+        <button class="nav" id="tab-study" onclick="showTab('study')"><svg viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4zM6 10v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>Estudar</button>
+        <button class="nav" id="tab-quiz" onclick="showTab('quiz')"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>Simulado</button>
+        <button class="nav" id="tab-bank" onclick="showTab('bank')"><svg viewBox="0 0 24 24"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>Banco de questões</button>
+      </div>
+    </nav>
+    <div class="side-foot">
+      <button class="nav ghost" id="theme-btn" onclick="toggleTheme()">Tema</button>
+    </div>
+  </aside>
+  <div class="scrim" onclick="toggleMenu(false)"></div>
+
+  <div class="content">
+    <header class="top">
+      <button class="burger" onclick="toggleMenu()" aria-label="Abrir menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div class="crumb" id="crumb"></div>
+      <button class="user" onclick="setUserName()" title="Alterar nome">
+        <span class="avatar" id="user-ini">A</span><span class="uname" id="user-name">Aluno</span>
+      </button>
+    </header>
+
+    <div class="ctx hide" id="ctx"></div>
+
+    <main>
+      <section id="home"><div id="home-content"></div></section>
+
+      <section id="my" class="hide">
+        <div class="page-head"><h1>Meus cursos</h1><p class="muted">Cursos em que você está matriculado, com o seu progresso em cada um.</p></div>
+        <div id="my-content"></div>
+      </section>
+
+      <section id="catalog" class="hide">
+        <div class="page-head"><h1>Catálogo de cursos</h1><p class="muted">Matricule-se para liberar o conteúdo, o simulado e o banco de questões de cada semestre.</p></div>
+        <div class="courses" id="catalog-grid"></div>
+      </section>
+
+      <section id="study" class="hide">
+        <div class="pills" id="study-pills"></div>
+        <div id="study-content"></div>
+      </section>
+
+      <section id="quiz" class="hide">
+        <div id="quiz-setup" class="card">
+          <h2 style="margin-top:0">Simulado</h2>
+          <p class="muted">Escolha a disciplina e responda. Quando você errar, a plataforma explica <b>por que</b> a alternativa está errada e mostra <b>qual parte reler</b>, com um botão que leva direto ao tópico.</p>
+          <div class="pills" id="quiz-pills"></div>
+          <p class="muted" style="margin:0 0 6px">Quantas questões? (dá preferência às que você ainda não acertou)</p>
+          <div class="pills" id="count-pills"></div>
+          <div class="row">
+            <button class="btn" id="start-btn" onclick="startQuiz()">Começar</button>
+            <span class="muted" id="best"></span>
+          </div>
+        </div>
+        <div id="quiz-run" class="hide"></div>
+        <div id="quiz-end" class="hide"></div>
+      </section>
+
+      <section id="bank" class="hide">
+        <div class="bstat" id="bank-stat"></div>
+        <div class="pills" id="bank-pills"></div>
+        <div class="pills" id="bank-filter"></div>
+        <div id="bank-content"></div>
+      </section>
+    </main>
+    <footer>Material montado a partir dos slides das disciplinas (AVA UNIP). Confira sempre com o livro-texto.</footer>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Dados -->
+<script src="js/data/subjects.js"></script>
+<script src="js/data/topics/es.js"></script>
+<script src="js/data/topics/c.js"></script>
+<script src="js/data/topics/db.js"></script>
+<script src="js/data/topics/rer.js"></script>
+<script src="js/data/topics/cam.js"></script>
+<script src="js/data/topics/mf.js"></script>
+<script src="js/data/topics/gp.js"></script>
+<script src="js/data/questions/_00-base.js"></script>
+<script src="js/data/questions/es.js"></script>
+<script src="js/data/questions/c.js"></script>
+<script src="js/data/questions/db.js"></script>
+<script src="js/data/questions/rer.js"></script>
+<script src="js/data/questions/cam.js"></script>
+<script src="js/data/questions/mf.js"></script>
+<script src="js/data/questions/gp.js"></script>
+<script src="js/data/questions/_zz-finalize.js"></script>
+<script src="js/data/courses.js"></script>
+<!-- Aplicação -->
+<script src="js/app.js"></script>
+<script src="js/portal.js"></script>
+</body>
+</html>
