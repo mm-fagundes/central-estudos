@@ -12,6 +12,7 @@ Abra o `index.html` no navegador. Para publicar, basta o GitHub Pages apontando 
 - **Meus cursos**: cursos em que o aluno está matriculado, disciplinas por semestre e progresso.
 - **Catálogo de cursos**: matrícula nos cursos disponíveis.
 - **Estudar / Simulado / Banco de questões**: por curso e semestre, com explicação de cada alternativa errada e link para o tópico a reler.
+- **Estudo para o exame**: o aluno informa as respostas que deu numa prova já aplicada e recebe diagnóstico por habilidade, resolução comentada e um caminho de estudo ordenado. Cursos sem prova cadastrada mostram "Nenhum material cadastrado ainda".
 - Progresso salvo no navegador (`localStorage`); tema claro, escuro ou automático.
 
 ## Estrutura
@@ -20,11 +21,13 @@ Abra o `index.html` no navegador. Para publicar, basta o GitHub Pages apontando 
 index.html
 css/style.css
 js/
+  exam.js           aba Estudo para o exame (diagnóstico e plano de estudo)
   app.js            núcleo: estudo, simulado, mini-provas, banco de questões
   portal.js         navegação, painel, Meus cursos, catálogo, tema e perfil
   data/
     subjects.js     matérias (nome, descrição, cores)
     courses.js      cursos e quais matérias aparecem em cada semestre
+    exams/<id>.js   provas aplicadas (questões, gabarito, habilidades)
     topics/<m>.js   tópicos de cada matéria
     questions/<m>.js perguntas de cada matéria
     questions/_00-base.js e _zz-finalize.js   estrutura e ids estáveis

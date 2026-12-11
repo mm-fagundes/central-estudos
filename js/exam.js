@@ -45,7 +45,7 @@ function renderExam(){
   var ex=examObj(),c=courseById(curCourse),has=activeKeys().indexOf(ex.subject)>-1;
   var h='';
   if(!has){
-    h='<div class="card"><h3>Prova de Matemática Financeira</h3><p class="muted">Este exame pertence ao curso de Comércio Exterior (2º semestre), na disciplina Matemática Financeira. Selecione esse curso e semestre para usá-lo.</p></div>';
+    h='<div class="card"><p class="muted" style="margin:0">Nenhum material cadastrado ainda.</p></div>';
     host.innerHTML=h;return;
   }
   var ans=exLoad("ans"),keys=exLoad("key");
