@@ -150,7 +150,7 @@ function renderSideCourse(){
 }
 
 /* ---- navegação ---- */
-var SECTIONS=["home","my","catalog","study","quiz","bank"],COURSE_TABS={study:"Estudar",quiz:"Simulado",bank:"Banco de questões"};
+var SECTIONS=["home","my","catalog","study","quiz","exam","bank"],COURSE_TABS={study:"Estudar",quiz:"Simulado",exam:"Estudo para o exame",bank:"Banco de questões"};
 function renderCrumb(t){
   var names={home:"Início",my:"Meus cursos",catalog:"Catálogo de cursos"},h;
   if(COURSE_TABS[t]){
@@ -164,9 +164,10 @@ function showTab(t){
   var inCourse=!!COURSE_TABS[t];
   el("ctx").classList.toggle("hide",!inCourse);
   ["home","my","catalog"].forEach(function(id){el("nav-"+id).classList.toggle("on",id===t)});
-  ["study","quiz","bank"].forEach(function(id){el("tab-"+id).classList.toggle("on",id===t)});
+  ["study","quiz","exam","bank"].forEach(function(id){el("tab-"+id).classList.toggle("on",id===t)});
   renderSideCourse();
   if(t==="bank")renderBank();
+  if(t==="exam")renderExam();
   if(t==="home")renderDash();
   if(t==="my")renderMy();
   if(t==="catalog")renderCatalog();

@@ -52,3 +52,11 @@ git init -b main
 git add .
 git commit -m "Central de Estudos: versão inicial"
 ```
+
+## Estudo para o exame
+
+Aba do curso com a prova substitutiva de Matemática Financeira (2º sem. 2026): o aluno marca as respostas que deu, e o site mostra o diagnóstico por habilidade e um caminho de estudo ordenado (base → avançado), com botões para abrir o tópico e praticar.
+
+- Dados da prova: `js/data/exams/mf-2026-2.js` (questões, gabarito próprio, habilidades e tópicos ligados). Para adicionar outra prova, crie um arquivo parecido e inclua no `index.html`.
+- Lógica e tela: `js/exam.js`.
+- O gabarito foi resolvido sem gabarito oficial; dá para ajustar letra a letra na própria aba.

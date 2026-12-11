@@ -207,3 +207,23 @@ pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 14px;overfl
   .sem-line{flex-direction:column;gap:2px}
 }
 @media print{.side,.top,.ctx,.toast,footer{display:none}.content{display:block}}
+
+/* ---- Estudo para o exame ---- */
+.exq-h{display:flex;gap:8px;margin-bottom:8px}.exq-t{margin:0 0 10px}
+.opt.exo.sel{border-color:var(--brand);background:var(--soft);box-shadow:inset 3px 0 0 var(--brand)}
+.opt.exo.right{border-color:var(--ok);background:var(--okbg)}
+.opt.exo.wrong{border-color:#dc2626;background:rgba(220,38,38,.09)}
+.exsol{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;font-size:.93rem}
+.exwhy{margin-top:8px;padding:9px 12px;border-radius:9px;background:var(--soft)}
+.chip.bad{color:#b91c1c;background:rgba(220,38,38,.1);border-color:transparent}
+.chip.warn{color:var(--warn);background:var(--warnbg);border-color:transparent}
+.exbar{display:flex;gap:10px;flex-wrap:wrap}
+.exkey{margin-top:14px}.exkey summary{cursor:pointer;font-weight:650}
+.exkeys{display:flex;flex-wrap:wrap;gap:10px 16px}.exkeys select{margin-left:4px;padding:4px 8px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.exgrid{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.exdot{display:flex;flex-direction:column;align-items:center;width:46px;padding:6px 0;border-radius:10px;font-weight:750;text-decoration:none;color:var(--ink);border:1.5px solid var(--line)}
+.exdot small{font-weight:600;color:var(--muted)}.exdot.ok{border-color:var(--ok);background:var(--okbg)}.exdot.bad{border-color:#dc2626;background:rgba(220,38,38,.09)}
+.exsk{margin:12px 0}.exsk-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.exsk-d{font-size:.88rem}
+.prog>i.bad{background:#dc2626}
+.explan{padding-left:20px;margin:0 0 12px}.explan li{margin:0 0 14px;padding-left:4px}.explan-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.exbtns{display:flex;gap:8px;margin-top:6px}.btn.sm{padding:6px 12px;font-size:.84rem}

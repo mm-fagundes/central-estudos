@@ -130,7 +130,15 @@ TOPICS=TOPICS.concat([
 <tr><td>FPV</td><td>3,570503</td></tr>
 <tr><td>Prestação anual</td><td><b>R$ 28.007,26</b></td></tr></table>
 <p><b>Exemplo complementar (Price):</b> R$ 100.000, 4 parcelas, 10% a.m.: prestação ≈ <b>R$ 31.547,08</b>; juros do 1º período = R$ 10.000; amortização ≈ R$ 21.547; total de juros ≈ R$ 26.188.</p>
-<div class="tip">O slide da Unidade II calcula a amortização do 3º semestre (R$ 800.000, 5 parcelas, 4% a.s.) = 147.701,70 · 1,04² = <b>R$ 159.754,15</b>.</div>`},
+<div class="tip">O slide da Unidade II calcula a amortização do 3º semestre (R$ 800.000, 5 parcelas, 4% a.s.) = 147.701,70 · 1,04² = <b>R$ 159.754,15</b>.</div><h4>Amortização de uma parcela qualquer</h4>
+<ul>
+<li><b>Prestação (PMT)</b> = juros + amortização. Não confunda o PMT com a amortização.</li>
+<li>a<sub>t</sub> = a<sub>1</sub> · (1 + i)^(t−1), ou seja, cada amortização é a anterior × (1 + i).</li>
+<li>A <b>última amortização</b> é <b>PMT / (1 + i)</b>: os juros da última parcela incidem só sobre o saldo que sobra, que é a própria amortização final.</li>
+<li>Exemplo (prova): R$ 200.000, 10 meses, 2,2% a.m. → PMT = R$ 22.498,93; a<sub>1</sub> = 22.498,93 − 4.400 = 18.098,93; <b>a<sub>10</sub> = 22.498,93 / 1,022 = R$ 22.014,61</b>.</li>
+<li>No SAC a amortização é constante (200.000/10 = R$ 20.000). No SAF ela cresce, então "R$ 20.000" para a 10ª é a conta do sistema errado.</li>
+</ul>
+`},
 {id:"mf-outros",s:"mf",u:"Unidade II",t:"SAM, SAA (americano), sinking fund e SACRE",h:`
 <table><tr><th>Sistema</th><th>Característica</th></tr>
 <tr><td><b>SAM</b> (misto)</td><td>Criado para o <b>SFH</b>. É a <b>média aritmética</b> entre o SAC e o SAF (Price): PMT e saldo devedor são a média dos dois.</td></tr>
@@ -163,4 +171,51 @@ TOPICS=TOPICS.concat([
 <li><b>Mercado de trabalho:</b> finanças usa <b>VPL</b> e <b>TIR</b>; vendas usa preço, desconto e parcelamento; gestão de projetos usa <b>payback</b> (investimento ÷ retorno anual: R$ 300.000 ÷ R$ 100.000 = <b>3 anos</b>) e fluxo de caixa descontado.</li>
 <li>Exemplo de VPL: investimento de R$ 500.000, receitas de R$ 150.000 por 5 anos, taxa 8% a.a. → VP das receitas ≈ R$ 598.906 → <b>VPL ≈ R$ 98.906</b> (positivo, o projeto é viável).</li>
 </ul>`}
+,{id:"mf-desc-comp",s:"mf",u:"Complemento (exame)",t:"Desconto composto, taxa nominal × efetiva e capitalização",h:`
+<p class="muted">Tópico de reforço criado a partir da prova substitutiva (as fórmulas aparecem na própria questão).</p>
+<ul>
+<li><b>Desconto racional composto ("por dentro"):</b> o valor atual é o nominal trazido para trás com juros compostos: <b>Vr = N / (1 + i)^n</b>.</li>
+<li><b>Desconto:</b> D = N − Vr = <b>N · [(1 + i)^n − 1] / (1 + i)^n</b>.</li>
+<li><b>Leia o que a questão pede:</b> "valor atual" (ou valor descontado/líquido) é <b>Vr</b>; "desconto" é <b>D</b>. Os dois somam N.</li>
+</ul>
+<h4>Taxa nominal × efetiva (capitalização)</h4>
+<ul>
+<li>Taxa <b>nominal</b> é a que vem "ao ano, capitalizada semestralmente (ou mensalmente...)". A taxa do período é <b>proporcional</b>: i = nominal ÷ nº de períodos no ano.</li>
+<li>15% a.a. capitalizados semestralmente → <b>i = 7,5% a.s.</b> (dois semestres por ano).</li>
+<li>O prazo precisa ficar na <b>mesma unidade da capitalização</b>: 3 anos = <b>6 semestres</b>.</li>
+<li>Taxa <b>efetiva</b> anual: (1,075)² − 1 = 15,5625% a.a. (maior que a nominal, por causa dos juros sobre juros).</li>
+</ul>
+<h4>Passo a passo</h4>
+<ol>
+<li>Identifique o regime (composto) e o que se pede (Vr ou D).</li>
+<li>Converta a taxa para o período de capitalização.</li>
+<li>Converta o prazo para esse mesmo período.</li>
+<li>Aplique a fórmula e confira se o resultado faz sentido (Vr < N; D < N).</li>
+</ol>
+<table><tr><th>Exemplo</th><th>Resolução</th></tr>
+<tr><td>N = R$ 3.000; 15% a.a. capitalizados semestralmente; 3 anos antes do vencimento</td><td>i = 7,5% a.s.; n = 6 → Vr = 3.000/1,075⁶ = <b>R$ 1.943,88</b>; D = <b>R$ 1.056,12</b></td></tr>
+<tr><td>N = R$ 10.000; 24% a.a. capitalizados mensalmente; 6 meses</td><td>i = 2% a.m.; n = 6 → Vr = 10.000/1,02⁶ = <b>R$ 8.879,71</b>; D = R$ 1.120,29</td></tr></table>
+<div class="tip"><b>Comparação:</b> para n &gt; 1 período, o desconto composto é <b>maior</b> que o simples (porque (1+i)^n &gt; 1 + i·n).</div>
+`}
+,{id:"mf-frac",s:"mf",u:"Complemento (exame)",t:"Juros compostos em prazo fracionário (resgate antes do fim do período)",h:`
+<p class="muted">Tópico de reforço criado a partir da prova substitutiva.</p>
+<ul>
+<li>Quando a taxa é <b>semestral</b> e o resgate é no <b>3º mês</b>, o prazo é <b>n = 3/6 = 0,5 semestre</b>. Taxa e prazo sempre na mesma unidade.</li>
+<li><b>Convenção exponencial</b> (padrão em juros compostos): M = C · (1 + i)^n com <b>n fracionário</b>.</li>
+<li>Exemplo da prova: C = 6.400, i = 7% a.s., 3 meses → M = 6.400 · 1,07^0,5 = <b>R$ 6.620,21</b>.</li>
+<li>Equivale a usar a taxa equivalente mensal: (1,07)^(1/6) − 1 = 1,1340% a.m. → 6.400 · (1,011340)³ = R$ 6.620,21.</li>
+<li><b>Convenção linear</b> (juros compostos na parte inteira e simples na fração): 6.400 · (1 + 0,07 · 0,5) = R$ 6.624,00. Só use se o enunciado mandar.</li>
+</ul>
+<h4>Erros comuns</h4>
+<table><tr><th>Erro</th><th>Resultado (mesmo exemplo)</th></tr>
+<tr><td>Aplicar a taxa semestral inteira (como se fosse 1 período)</td><td>6.400 · 1,07 = R$ 6.848,00 (ignora que resgatou antes)</td></tr>
+<tr><td>Usar n = 3 com taxa semestral (mistura meses com semestres)</td><td>6.400 · 1,07³ = R$ 7.840,28</td></tr>
+<tr><td>Capitalizar a taxa dividida por 6 (proporcional) em vez da equivalente</td><td>6.400 · (1 + 0,07/6)³ = R$ 6.626,62</td></tr></table>
+<div class="tip">Em juros compostos, <b>taxa equivalente</b> usa raiz: (1 + i)^(1/q) − 1. Dividir a taxa só vale em juros simples.</div>
+<table><tr><th>Mais exemplos</th><th>Resultado</th></tr>
+<tr><td>R$ 1.000 a 21% a.a. por 6 meses</td><td>1.000 · 1,21^0,5 = R$ 1.100,00</td></tr>
+<tr><td>R$ 8.000 a 4% a.m. por 45 dias (1,5 mês)</td><td>8.000 · 1,04^1,5 = R$ 8.484,77</td></tr></table>
+`}
+
 ]);
+
